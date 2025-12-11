@@ -35,6 +35,7 @@ export async function POST(req: NextRequest) {
 
         console.log(`Uploaded file: ${uploadResult.file.uri}`);
 
+        const jobId = formData.get('jobId') as string; // NOW REQUIRED
         const jobTitle = formData.get('jobTitle') as string || 'General Role';
         const minEducation = formData.get('minEducation') as string || 'N/A';
         const experienceLevel = formData.get('experienceLevel') as string || 'N/A';
@@ -44,39 +45,27 @@ export async function POST(req: NextRequest) {
 
         // Structured prompt for full analysis with custom criteria
         const prompt = `
-      Tu es un expert en recrutement RH. Ton objectif est de noter ce CV pour le poste suivant :
+      Tu es un expert en recrutement. 
+      CONTEXTE: Recrutement pour le poste de "${jobTitle}".
+      CRITÈRES:
+      - Skills: ${keySkills}
+      - Exp: ${experienceLevel}
+      - Form: ${minEducation}
+
+      TÂCHE: Analyse ce CV.
       
-      POSTE VISÉ : ${jobTitle}
-      
-      CRITÈRES SPÉCIFIQUES REQUIS :
-      - Compétences Clés : ${keySkills}
-      - Expérience Requise : ${experienceLevel}
-      - Formation Requise : ${minEducation}
-
-      Analyse le CV fourni et donne un score de "Match" (correspondance) par rapport à CES critères précis.
-
-      CRITÈRES DE NOTATION :
-      1. **Formation** : Le candidat a-t-il le diplôme requis (${minEducation}) ?
-      2. **Expérience** : L'expérience correspond-elle au niveau attendu (${experienceLevel}) pour le poste de ${jobTitle} ?
-      3. **Compétences** : Possède-t-il les compétences clés (${keySkills}) ?
-      4. **Présentation** : Clarté, structure et orthographe.
-
-      IMPORTANT POUR LE FORMAT DU TEXTE :
-      - N'utilise PAS de gras (**texte**) ni d'italique.
-      - Utilise uniquement des puces simples (*) pour les listes.
-      - Reste factuel et professionnel.
-
-      Rends-moi STRICTEMENT un objet JSON avec cette structure (pas de markdown autour du JSON) :
+      FORMAT DE SORTIE (JSON PUR):
       {
-        "totalScore": number (0-100) (Score de pertinence global pour le poste),
-        "summary": "Résumé professionnel du candidat par rapport au poste visé (texte brut sans markdown)",
-        "strengths": ["Force pertinente pour le poste 1", "Force 2", "Force 3"],
-        "weaknesses": ["Lacune par rapport au poste 1", "Lacune 2"],
+        "candidateName": "Nom Prénom (extrait du CV, ou 'Candidat Inconnu' si introuvable)",
+        "totalScore": number (0-100),
+        "summary": "Résumé concis (max 3 phrases)",
+        "strengths": ["Force 1", "Force 2"],
+        "weaknesses": ["Faiblesse 1", "Faiblesse 2"],
         "criteriaBreakdown": {
-          "education": { "score": number (0-10), "comment": "Commentaire sur la formation par rapport au requis" },
-          "experience": { "score": number (0-10), "comment": "Commentaire sur l'expérience par rapport au requis" },
-          "skills": { "score": number (0-10), "comment": "Commentaire sur les compétences techniques demandées" },
-          "presentation": { "score": number (0-10), "comment": "Commentaire général" }
+          "education": { "score": number (0-10), "comment": "Court commentaire" },
+          "experience": { "score": number (0-10), "comment": "Court commentaire" },
+          "skills": { "score": number (0-10), "comment": "Court commentaire" },
+          "presentation": { "score": number (0-10), "comment": "Court commentaire" }
         },
         "recommendation": "Recruter | Considérer | Rejeter"
       }
@@ -85,7 +74,7 @@ export async function POST(req: NextRequest) {
         // Retry logic for 503 Overloaded errors
         let result;
         let attempt = 0;
-        const maxRetries = 3;
+        const maxRetries = 5; // Increased from 3
 
         while (attempt < maxRetries) {
             try {
@@ -104,11 +93,14 @@ export async function POST(req: NextRequest) {
                 break; // Success, exit loop
 
             } catch (error: any) {
+                console.error(`Attempt ${attempt} failed:`, error.message);
+
                 if ((error.message.includes('503') || error.message.includes('overloaded')) && attempt < maxRetries) {
-                    console.log(`Attempt ${attempt} failed (503 Overloaded). Retrying in 2 seconds...`);
-                    await new Promise(resolve => setTimeout(resolve, 2000)); // Wait 2s
+                    const waitTime = 2000 * attempt; // Exponential-ish backoff (2s, 4s, 6s, 8s)
+                    console.log(`Retrying in ${waitTime / 1000} seconds...`);
+                    await new Promise(resolve => setTimeout(resolve, waitTime));
                 } else {
-                    throw error; // Other error or max retries reached
+                    throw error; // Other error (including 429) or max retries reached
                 }
             }
         }
@@ -120,6 +112,8 @@ export async function POST(req: NextRequest) {
         const response = await result.response;
         const text = response.text();
 
+        console.log("Raw AI Response:", text.substring(0, 200) + "..."); // Log first 200 chars for debug
+
         // Clean up potential markdown code blocks if the model ignores the instruction
         const jsonString = text.replace(/```json/g, '').replace(/```/g, '').trim();
 
@@ -130,6 +124,7 @@ export async function POST(req: NextRequest) {
             console.error('JSON Parse Error:', jsonString);
             // Fallback for simple summary if JSON fails
             return NextResponse.json({
+                candidateName: "Analysis Error",
                 summary: text,
                 totalScore: 0,
                 strengths: [],
@@ -144,12 +139,28 @@ export async function POST(req: NextRequest) {
             });
         }
 
+        // Save Candidate if jobId is present
+        if (jobId) {
+            const { randomUUID } = await import('crypto');
+            const { saveCandidate } = await import('@/lib/store');
+
+            await saveCandidate({
+                id: randomUUID(),
+                jobId: jobId,
+                name: analysis.candidateName || 'Unknown Candidate',
+                score: analysis.totalScore,
+                fileName: file.name,
+                createdAt: new Date().toISOString(),
+                analysis: analysis
+            });
+        }
+
         // Clean up temp file
         await unlink(tempFilePath);
 
         return NextResponse.json(analysis);
 
-    } catch (error) {
+    } catch (error: any) {
         console.error('API Error:', error);
 
         // Clean up temp file if it exists
@@ -159,9 +170,15 @@ export async function POST(req: NextRequest) {
             } catch { }
         }
 
+        const isQuotaError = error.message.includes('429') || error.message.includes('Quota exceeded');
+        const status = isQuotaError ? 429 : 500;
+        const errorMessage = isQuotaError
+            ? 'Quota Gemini Free dépassé (429). Veuillez attendre ~1 minute.'
+            : 'Erreur interne du serveur';
+
         return NextResponse.json({
-            error: 'Internal Server Error',
+            error: errorMessage,
             details: error instanceof Error ? error.message : 'Unknown error'
-        }, { status: 500 });
+        }, { status });
     }
 }

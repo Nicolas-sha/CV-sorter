@@ -1,0 +1,83 @@
+[
+  {
+    "id": "52f65000-8a97-4faf-96ac-918aa8fd93b9",
+    "jobId": "6f38ddf1-f5fc-424d-a11f-8bd08c6c1da6",
+    "name": "Marcia HelloWork",
+    "score": 45,
+    "fileName": "2025-10-03_ExempledeCV4.pdf",
+    "createdAt": "2025-12-11T15:12:52.801Z",
+    "analysis": {
+      "candidateName": "Marcia HelloWork",
+      "totalScore": 45,
+      "summary": "Marcia présente un profil de Consultante Fonctionnelle expérimentée avec un excellent historique en analyse métier et gestion de projet. Elle possède le niveau d'études (Master) et la séniorité attendue (Junior/Mid-level). Cependant, son expérience est exclusivement orientée vers l'ingénierie logicielle et le fonctionnel, ignorant les domaines cruciaux de l'infrastructure (systèmes, réseaux, scripting) requis pour ce poste.",
+      "strengths": [
+        "Formation de niveau Master en Ingénierie Informatique.",
+        "Forte expérience (plus de 4 ans) et compétences avérées en gestion de projet et coordination d'équipe (Soft Skills PM)."
+      ],
+      "weaknesses": [
+        "Absence totale de mention de compétences ou d'expérience en Infrastructure (Windows/Linux, Réseau, Virtualisation).",
+        "Le profil est Consultant Fonctionnel, ce qui est très éloigné du poste de Chef de Projet Infrastructure."
+      ],
+      "criteriaBreakdown": {
+        "education": {
+          "score": 6,
+          "comment": "Niveau Master requis est atteint, mais la spécialisation semble être logicielle (Software Engineering), non Infrastructure."
+        },
+        "experience": {
+          "score": 4,
+          "comment": "La durée de l'expérience (environ 4.5 ans) est bonne pour un profil Junior. Cependant, le domaine est 100% fonctionnel et non infrastructure."
+        },
+        "skills": {
+          "score": 2,
+          "comment": "Les compétences en gestion de projet et communication sont excellentes, mais aucune des compétences techniques critiques (Systems, Network, Scripting) n'est présente."
+        },
+        "presentation": {
+          "score": 9,
+          "comment": "CV clair, bien structuré et professionnel."
+        }
+      },
+      "recommendation": "Rejeter"
+    }
+  },
+  {
+    "id": "0175c11d-1e78-48bd-bd0d-c2fc0ddb92ac",
+    "jobId": "6f38ddf1-f5fc-424d-a11f-8bd08c6c1da6",
+    "name": "Marcia HelloWork",
+    "score": 75,
+    "fileName": "2025-10-03_ExempledeCV1.pdf",
+    "createdAt": "2025-12-11T15:13:17.579Z",
+    "analysis": {
+      "candidateName": "Marcia HelloWork",
+      "totalScore": 75,
+      "summary": "Marcia est une candidate très expérimentée avec 7 ans d'ancienneté, dont plus de 5 ans dans des rôles de Chef de Projet ou Chef de Projet Technique en infrastructure IT. Son profil est hautement pertinent pour le rôle, mais elle est sur-qualifiée pour une position désignée 'Junior'. Elle démontre de solides compétences en gestion de projet, réseaux, Cloud Computing et coordination d'équipes techniques.",
+      "strengths": [
+        "Expérience solide et directe en Chef de projet infrastructure (3+ ans) et en gestion de projet technique.",
+        "Formation de niveau Master parfaitement alignée avec le secteur (Ingénierie des Systèmes Informatiques).",
+        "Expertise démontrée dans des domaines clés : Réseaux, Migration Cloud, et Virtualisation."
+      ],
+      "weaknesses": [
+        "Expérience totale trop élevée (7 ans) pour un poste 'Junior' (cible 2-4 ans), risque de sur-qualification.",
+        "Manque de mention explicite de compétences critiques pour le support technique : Systèmes d'exploitation (Windows/Linux) et Scripting (PowerShell/Bash)."
+      ],
+      "criteriaBreakdown": {
+        "education": {
+          "score": 10,
+          "comment": "Master en Ingénierie des Systèmes Informatiques, excellent niveau de formation et alignement parfait."
+        },
+        "experience": {
+          "score": 4,
+          "comment": "7 ans d'expérience totale, dont 5.5 ans en gestion de projet. Marcia n'est pas une candidate junior mais confirmée. L'expérience est pertinente, mais le niveau est trop élevé pour le critère ciblé."
+        },
+        "skills": {
+          "score": 7,
+          "comment": "Excellentes compétences en Networking, Cloud et Gestion de projet. Cependant, l'absence de mention de Scripting (Bash/PowerShell) et de systèmes (Windows/Linux) spécifiques est une faiblesse technique pour un rôle d'infrastructure."
+        },
+        "presentation": {
+          "score": 9,
+          "comment": "CV très clair, bien structuré et professionnel. Les responsabilités sont clairement définies et orientées résultats."
+        }
+      },
+      "recommendation": "Considérer"
+    }
+  }
+]

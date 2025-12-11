@@ -1,0 +1,28 @@
+[
+  {
+    "id": "ec7d36ea-b2db-47c6-b90a-ef77b53c35c7",
+    "title": "eux",
+    "description": "",
+    "createdAt": "2025-12-11T14:33:13.305Z",
+    "criteria": {
+      "jobTitle": "eux",
+      "minEducation": "oubli",
+      "experienceLevel": "Internship",
+      "keySkills": "oui"
+    },
+    "colorTheme": "blue"
+  },
+  {
+    "id": "6f38ddf1-f5fc-424d-a11f-8bd08c6c1da6",
+    "title": "Chef de Projet Infrastructure Junior",
+    "description": "",
+    "createdAt": "2025-12-11T14:39:36.563Z",
+    "criteria": {
+      "jobTitle": "Chef de Projet Infrastructure Junior",
+      "minEducation": "Master ou équivalent",
+      "experienceLevel": "Junior (2-4 ans)",
+      "keySkills": "Windows/Linux Systems, Networking (TCP/IP/VLAN), Virtualization, Scripting (PowerShell/Bash), Rigueur et Organisation, Esprit d'équipe, Communication"
+    },
+    "colorTheme": "blue"
+  }
+]

@@ -24,12 +24,17 @@ export async function POST(req: NextRequest) {
         // Save file temporarily
         const arrayBuffer = await file.arrayBuffer();
         const buffer = Buffer.from(arrayBuffer);
-        tempFilePath = join(tmpdir(), `cv-${Date.now()}.pdf`);
+
+        // Determine extension and mime type
+        const extension = file.name.split('.').pop()?.toLowerCase() || 'bin';
+        const mimeType = file.type || 'application/octet-stream';
+
+        tempFilePath = join(tmpdir(), `cv-${Date.now()}.${extension}`);
         await writeFile(tempFilePath, buffer);
 
-        // Upload file to Gemini
+        // Upload file to Gemini with correct mime type
         const uploadResult = await fileManager.uploadFile(tempFilePath, {
-            mimeType: 'application/pdf',
+            mimeType: mimeType,
             displayName: file.name,
         });
 
@@ -170,14 +175,31 @@ export async function POST(req: NextRequest) {
             } catch { }
         }
 
-        const isQuotaError = error.message.includes('429') || error.message.includes('Quota exceeded');
-        const status = isQuotaError ? 429 : 500;
-        const errorMessage = isQuotaError
-            ? 'Quota Gemini Free dépassé (429). Veuillez attendre ~1 minute.'
-            : 'Erreur interne du serveur';
+        const errorMsg = error.message || '';
+
+        // Detect specific error types
+        let userMessage = 'Erreur interne du serveur';
+        let status = 500;
+
+        if (errorMsg.includes('429') || errorMsg.includes('Quota exceeded')) {
+            userMessage = 'Quota Gemini Free dépassé (429). Veuillez attendre ~1 minute.';
+            status = 429;
+        } else if (errorMsg.includes('Unable to process') || errorMsg.includes('Could not parse') || errorMsg.includes('INVALID_ARGUMENT')) {
+            userMessage = 'Fichier illisible. Vérifiez que le PDF/Image n\'est pas corrompu ou protégé par mot de passe.';
+            status = 400;
+        } else if (errorMsg.includes('not supported') || errorMsg.includes('Unsupported')) {
+            userMessage = 'Format de fichier non supporté. Utilisez PDF, JPG ou PNG.';
+            status = 400;
+        } else if (errorMsg.includes('too large') || errorMsg.includes('size')) {
+            userMessage = 'Fichier trop volumineux. Essayez un fichier plus léger.';
+            status = 400;
+        } else if (errorMsg.includes('empty') || errorMsg.includes('no text')) {
+            userMessage = 'Le fichier semble vide ou ne contient pas de texte lisible.';
+            status = 400;
+        }
 
         return NextResponse.json({
-            error: errorMessage,
+            error: userMessage,
             details: error instanceof Error ? error.message : 'Unknown error'
         }, { status });
     }

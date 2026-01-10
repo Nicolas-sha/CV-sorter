@@ -1,83 +1,165 @@
 [
   {
-    "id": "52f65000-8a97-4faf-96ac-918aa8fd93b9",
-    "jobId": "6f38ddf1-f5fc-424d-a11f-8bd08c6c1da6",
-    "name": "Marcia HelloWork",
-    "score": 45,
-    "fileName": "2025-10-03_ExempledeCV4.pdf",
-    "createdAt": "2025-12-11T15:12:52.801Z",
+    "id": "37f35217-62df-44af-b2fd-495ca3cbcddf",
+    "jobId": "ec7d36ea-b2db-47c6-b90a-ef77b53c35c7",
+    "name": "NICOLAS SHAHATA",
+    "score": 89,
+    "fileName": "CV Nicolas Shahata.pdf",
+    "createdAt": "2026-01-10T14:41:01.085Z",
     "analysis": {
-      "candidateName": "Marcia HelloWork",
-      "totalScore": 45,
-      "summary": "Marcia présente un profil de Consultante Fonctionnelle expérimentée avec un excellent historique en analyse métier et gestion de projet. Elle possède le niveau d'études (Master) et la séniorité attendue (Junior/Mid-level). Cependant, son expérience est exclusivement orientée vers l'ingénierie logicielle et le fonctionnel, ignorant les domaines cruciaux de l'infrastructure (systèmes, réseaux, scripting) requis pour ce poste.",
+      "candidateName": "NICOLAS SHAHATA",
+      "totalScore": 89,
+      "summary": "Candidat en Licence 1 (IA appliqué au business) recherchant un stage de 8/9 semaines. Il présente un profil junior très technique, avec une liste impressionnante de compétences en data et automatisation pour son niveau (Python, SQL, Airtable). Ses expériences de vente démontrent une excellente maturité professionnelle et des qualités de service client.",
       "strengths": [
-        "Formation de niveau Master en Ingénierie Informatique.",
-        "Forte expérience (plus de 4 ans) et compétences avérées en gestion de projet et coordination d'équipe (Soft Skills PM)."
+        "Maîtrise de nombreux outils techniques (SQL, Python, Airtable, Looker) qui dépassent le niveau attendu d'un L1.",
+        "Profil proactif et orienté action, combinant adaptabilité, capacité d'analyse et force de proposition.",
+        "Expériences professionnelles (vente) qui valident de solides soft skills (accueil client, organisation, rigueur)."
       ],
       "weaknesses": [
-        "Absence totale de mention de compétences ou d'expérience en Infrastructure (Windows/Linux, Réseau, Virtualisation).",
-        "Le profil est Consultant Fonctionnel, ce qui est très éloigné du poste de Chef de Projet Infrastructure."
+        "L'expérience professionnelle est uniquement orientée retail/vente, manquant d'application directe en IA ou business analysis.",
+        "Les compétences techniques avancées (ex: Python) devront être validées lors de l'entretien, car elles contrastent avec le niveau d'étude actuel."
       ],
       "criteriaBreakdown": {
         "education": {
           "score": 6,
-          "comment": "Niveau Master requis est atteint, mais la spécialisation semble être logicielle (Software Engineering), non Infrastructure."
+          "comment": "Formation Licence 1 IA appliqué au business est pertinente, mais le critère est considéré 'oubli'."
         },
         "experience": {
-          "score": 4,
-          "comment": "La durée de l'expérience (environ 4.5 ans) est bonne pour un profil Junior. Cependant, le domaine est 100% fonctionnel et non infrastructure."
+          "score": 7,
+          "comment": "Expériences solides dans la vente, démontrant service client et rigueur, très bonne base pour un stage."
         },
         "skills": {
-          "score": 2,
-          "comment": "Les compétences en gestion de projet et communication sont excellentes, mais aucune des compétences techniques critiques (Systems, Network, Scripting) n'est présente."
+          "score": 9,
+          "comment": "Compétences techniques avancées (Python, SQL, outils IA/Data) pour son niveau d’études. Très pertinent."
         },
         "presentation": {
           "score": 9,
-          "comment": "CV clair, bien structuré et professionnel."
+          "comment": "CV très clair, structuré et professionnel, avec une excellente visibilité des informations clés."
+        }
+      },
+      "recommendation": "Considérer"
+    }
+  },
+  {
+    "id": "35c84e9e-9300-4867-8884-7ee19c93328d",
+    "jobId": "6f38ddf1-f5fc-424d-a11f-8bd08c6c1da6",
+    "name": "Marcia HelloWork",
+    "score": 68,
+    "fileName": "2025-10-03_ExempledeCV4.pdf",
+    "createdAt": "2026-01-10T14:58:51.828Z",
+    "analysis": {
+      "candidateName": "Marcia HelloWork",
+      "totalScore": 68,
+      "summary": "Marcia est une consultante fonctionnelle expérimentée (4,5 ans) avec une solide maîtrise de la gestion de projet et de l'analyse des besoins métiers. Bien qu'elle réponde aux critères de formation (Master) et d'expérience en gestion de projet, son profil est entièrement axé sur l'IT fonctionnel. Elle présente une lacune critique en expertise technique d'infrastructure nécessaire pour ce poste.",
+      "strengths": [
+        "Master en Ingénierie Informatique (niveau de formation adéquat)",
+        "Solide expérience en gestion de projet, coordination d'équipes et rédaction de spécifications fonctionnelles"
+      ],
+      "weaknesses": [
+        "Absence totale de compétences techniques requises en infrastructure (Windows/Linux, Réseaux, Virtualisation, Scripting)",
+        "Expérience exclusivement axée sur le conseil et l'analyse fonctionnelle, pas sur l'environnement technique ou l'infrastructure"
+      ],
+      "criteriaBreakdown": {
+        "education": {
+          "score": 10,
+          "comment": "Master en Ingénierie Informatique parfaitement aligné sur le niveau requis."
+        },
+        "experience": {
+          "score": 5,
+          "comment": "Durée pertinente (4,5 ans) et expérience en gestion de projet, mais la spécialité est fonctionnelle et non infrastructure."
+        },
+        "skills": {
+          "score": 3,
+          "comment": "Excellentes soft skills (Gestion de projet, Rigueur) mais zéro mention ou preuve des hard skills d'infrastructure obligatoires."
+        },
+        "presentation": {
+          "score": 9,
+          "comment": "CV très clair, bien structuré et professionnel."
         }
       },
       "recommendation": "Rejeter"
     }
   },
   {
-    "id": "0175c11d-1e78-48bd-bd0d-c2fc0ddb92ac",
+    "id": "0a7abd63-9272-40e6-82c0-0b08ccb5b165",
     "jobId": "6f38ddf1-f5fc-424d-a11f-8bd08c6c1da6",
-    "name": "Marcia HelloWork",
-    "score": 75,
-    "fileName": "2025-10-03_ExempledeCV1.pdf",
-    "createdAt": "2025-12-11T15:13:17.579Z",
+    "name": "NICOLAS SHAHATA",
+    "score": 15,
+    "fileName": "CV Nicolas Shahata.pdf",
+    "createdAt": "2026-01-10T15:02:59.063Z",
     "analysis": {
-      "candidateName": "Marcia HelloWork",
-      "totalScore": 75,
-      "summary": "Marcia est une candidate très expérimentée avec 7 ans d'ancienneté, dont plus de 5 ans dans des rôles de Chef de Projet ou Chef de Projet Technique en infrastructure IT. Son profil est hautement pertinent pour le rôle, mais elle est sur-qualifiée pour une position désignée 'Junior'. Elle démontre de solides compétences en gestion de projet, réseaux, Cloud Computing et coordination d'équipes techniques.",
+      "candidateName": "NICOLAS SHAHATA",
+      "totalScore": 15,
+      "summary": "Le candidat est actuellement en Licence 1 (IA appliquée au business) et recherche un stage de courte durée. Bien qu'il présente d'excellentes qualités personnelles (organisation, esprit d'équipe) et une bonne présentation, son profil académique et professionnel est entièrement axé sur le commerce et l'analyse de données, et non sur l'infrastructure IT. Il ne répond à aucun des critères techniques ou de niveau d'expérience requis pour un Chef de Projet Infrastructure Junior.",
       "strengths": [
-        "Expérience solide et directe en Chef de projet infrastructure (3+ ans) et en gestion de projet technique.",
-        "Formation de niveau Master parfaitement alignée avec le secteur (Ingénierie des Systèmes Informatiques).",
-        "Expertise démontrée dans des domaines clés : Réseaux, Migration Cloud, et Virtualisation."
+        "Présence de soft skills essentiels (Organisation, Cohésion d'équipe, Réactivité, Communication) mis en évidence dans les expériences et les compétences.",
+        "Maîtrise de quelques outils analytiques (SQL, Python, Google Sheets) qui peuvent indiquer une capacité d'apprentissage technique rapide."
       ],
       "weaknesses": [
-        "Expérience totale trop élevée (7 ans) pour un poste 'Junior' (cible 2-4 ans), risque de sur-qualification.",
-        "Manque de mention explicite de compétences critiques pour le support technique : Systèmes d'exploitation (Windows/Linux) et Scripting (PowerShell/Bash)."
+        "Niveau de formation (Licence 1) très largement inférieur au Master ou équivalent requis.",
+        "Absence totale d'expérience professionnelle pertinente en IT ou en infrastructure (Expérience uniquement en vente/commerce).",
+        "Manque des compétences techniques fondamentales exigées (Windows/Linux Systems, Networking, Virtualization, PowerShell/Bash)."
       ],
       "criteriaBreakdown": {
         "education": {
-          "score": 10,
-          "comment": "Master en Ingénierie des Systèmes Informatiques, excellent niveau de formation et alignement parfait."
+          "score": 1,
+          "comment": "Niveau L1, très loin du Master requis. Domaine (IA appliqué au business) non directement lié à l'infrastructure."
         },
         "experience": {
-          "score": 4,
-          "comment": "7 ans d'expérience totale, dont 5.5 ans en gestion de projet. Marcia n'est pas une candidate junior mais confirmée. L'expérience est pertinente, mais le niveau est trop élevé pour le critère ciblé."
+          "score": 0,
+          "comment": "Aucune expérience professionnelle pertinente (2-4 ans d'expérience junior requis). Expérience limitée à la vente et au commerce de détail."
         },
         "skills": {
-          "score": 7,
-          "comment": "Excellentes compétences en Networking, Cloud et Gestion de projet. Cependant, l'absence de mention de Scripting (Bash/PowerShell) et de systèmes (Windows/Linux) spécifiques est une faiblesse technique pour un rôle d'infrastructure."
+          "score": 2,
+          "comment": "Compétences techniques (Systèmes, Réseaux, Scripting) totalement absentes. Bonnes soft skills (Organisation, Esprit d'équipe) présentes."
+        },
+        "presentation": {
+          "score": 8,
+          "comment": "CV très clair, moderne et bien structuré. Lisibilité excellente."
+        }
+      },
+      "recommendation": "Rejeter"
+    }
+  },
+  {
+    "id": "d19fb734-467a-47df-9f8b-c41dd50754e3",
+    "jobId": "6f38ddf1-f5fc-424d-a11f-8bd08c6c1da6",
+    "name": "Nicolas Shahata",
+    "score": 10,
+    "fileName": "CV Nicolas Shahata.pdf",
+    "createdAt": "2026-01-10T15:12:19.407Z",
+    "analysis": {
+      "candidateName": "Nicolas Shahata",
+      "totalScore": 10,
+      "summary": "Le candidat est actuellement étudiant en L1 IA Appliquée au Business et recherche un stage, ce qui est très éloigné du profil de Chef de Projet Infrastructure Junior. Son expérience est exclusivement commerciale, sans aucune connaissance démontrée des systèmes d'infrastructure (Windows/Linux, Réseaux, Virtualisation). Le niveau académique requis (Master) et l'expérience professionnelle (2-4 ans) ne sont pas atteints.",
+      "strengths": [
+        "Démonstration de fortes soft skills transférables (Organisation, Cohésion d'équipe, Adaptabilité, Rigueur)",
+        "Compétences dans les domaines de la Data et de la Business Intelligence (Python, SQL, Airtable, IA)"
+      ],
+      "weaknesses": [
+        "Niveau d'études (L1) très inférieur au Master ou équivalent requis",
+        "Absence totale d'expérience pertinente en IT Infrastructure (0 an)",
+        "Manque critique de compétences techniques requises (Systèmes Windows/Linux, Networking, Virtualisation, Scripting Bash/PowerShell)"
+      ],
+      "criteriaBreakdown": {
+        "education": {
+          "score": 1,
+          "comment": "Niveau L1, très loin du Master requis pour un poste Junior."
+        },
+        "experience": {
+          "score": 0,
+          "comment": "Expérience uniquement en vente et commerce ; 0 an en infrastructure IT."
+        },
+        "skills": {
+          "score": 2,
+          "comment": "Bonnes soft skills, mais compétences techniques orientées Data/BI, pas Infrastructure."
         },
         "presentation": {
           "score": 9,
-          "comment": "CV très clair, bien structuré et professionnel. Les responsabilités sont clairement définies et orientées résultats."
+          "comment": "CV clair, bien structuré et très lisible."
         }
       },
-      "recommendation": "Considérer"
+      "recommendation": "Rejeter"
     }
   }
 ]

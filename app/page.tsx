@@ -2,14 +2,16 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Plus, Briefcase, ChevronRight, Loader2, Sparkles, FileText } from 'lucide-react';
+import { Plus, Briefcase, ChevronRight, Loader2, Sparkles, FileText, LogOut } from 'lucide-react';
 import { Job } from '@/types';
-import { cn } from '@/lib/utils'; // Assuming you have utils, if not I'll inline standard tailwind-merge
+import { cn } from '@/lib/utils';
+import { useAuth } from '@/context/AuthContext';
 
 export default function Dashboard() {
   const [jobs, setJobs] = useState<Job[]>([]);
   const [loading, setLoading] = useState(true);
   const [showCreateForm, setShowCreateForm] = useState(false);
+  const { logout } = useAuth();
 
   const [extracting, setExtracting] = useState(false);
 
@@ -115,6 +117,13 @@ export default function Dashboard() {
             className="bg-blue-600 hover:bg-blue-500 text-white px-6 py-3 rounded-xl flex items-center gap-2 font-medium transition-all shadow-lg shadow-blue-500/20"
           >
             {showCreateForm ? 'Cancel' : <><Plus className="w-5 h-5" /> New Position</>}
+          </button>
+          <button
+            onClick={logout}
+            className="bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white px-4 py-3 rounded-xl flex items-center gap-2 font-medium transition-all border border-slate-700"
+            title="Se déconnecter"
+          >
+            <LogOut className="w-5 h-5" />
           </button>
         </div>
 
